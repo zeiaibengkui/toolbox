@@ -391,7 +391,6 @@ function CppJudgePage() {
   const [isRunning, setIsRunning] = useState(false)
   const [runningTestId, setRunningTestId] = useState<string | null>(null)
   const [isLoadingCompiler, setIsLoadingCompiler] = useState(false)
-  const [compilerProgress, setCompilerProgress] = useState(0)
   const compilerCacheRef = useRef<Partial<Record<EditorLanguage, ClangCompiler>>>(
     {},
   )
@@ -453,7 +452,6 @@ function CppJudgePage() {
     }
 
     setIsLoadingCompiler(true)
-    setCompilerProgress(0)
 
     try {
       const { createCompiler } = await import('@live-codes/clang-wasm')
@@ -462,7 +460,6 @@ function CppJudgePage() {
           `${import.meta.env.BASE_URL}clang/`,
           window.location.origin,
         ),
-        onProgress: setCompilerProgress,
       })
 
       compilerCacheRef.current[language] = compiler
@@ -756,8 +753,10 @@ function CppJudgePage() {
           {isLoadingCompiler ? (
             <div className="mt-3">
               <ProgressBar
-                now={Math.round(compilerProgress * 100)}
-                label={`${Math.round(compilerProgress * 100)}%`}
+                animated
+                striped
+                now={100}
+                label="正在加载约 28 MB 工具链"
               />
             </div>
           ) : null}
