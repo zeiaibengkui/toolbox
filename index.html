@@ -63,6 +63,22 @@
         }
       })()
     </script>
+    <script>
+      ;(() => {
+        try {
+          const redirect = sessionStorage.getItem(
+            'chunzhiquan-toolbox:spa-redirect:v1',
+          )
+
+          if (redirect && redirect.startsWith('/toolbox/')) {
+            sessionStorage.removeItem('chunzhiquan-toolbox:spa-redirect:v1')
+            history.replaceState(null, '', redirect)
+          }
+        } catch {
+          // Ignore unavailable session storage.
+        }
+      })()
+    </script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>正在打开页面</title>
+    <script>
+      ;(() => {
+        const redirect =
+          window.location.pathname +
+          window.location.search +
+          window.location.hash
+
+        try {
+          sessionStorage.setItem(
+            'chunzhiquan-toolbox:spa-redirect:v1',
+            redirect,
+          )
+        } finally {
+          window.location.replace('/toolbox/')
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <p>正在打开页面…</p>
+  </body>
+</html>

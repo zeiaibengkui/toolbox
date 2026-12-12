@@ -42,3 +42,9 @@ pnpm build
 站点使用 `BrowserRouter`。部署到静态托管平台时，需要将未知路径回退到 `index.html`。
 
 C/C++ 在线编译器使用 `public/clang` 中约 28 MB 的本地 WASM 工具链。部署时必须同时发布该目录。
+
+## GitHub Pages
+
+推送到 `main` 后，GitHub Actions 会执行检查、构建并部署到：
+
+https://zeiaibengkui.github.io/toolbox/
