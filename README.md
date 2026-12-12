@@ -47,4 +47,4 @@ C/C++ 在线编译器使用 `public/clang` 中约 28 MB 的本地 WASM 工具链
 
 推送到 `main` 后，GitHub Actions 会执行检查、构建并部署到：
 
-https://zeiaibengkui.github.io/toolbox/
+http://blog.springspring.cn/

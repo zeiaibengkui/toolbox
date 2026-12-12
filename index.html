@@ -70,7 +70,7 @@
             'chunzhiquan-toolbox:spa-redirect:v1',
           )
 
-          if (redirect && redirect.startsWith('/toolbox/')) {
+          if (redirect && redirect.startsWith('/')) {
             sessionStorage.removeItem('chunzhiquan-toolbox:spa-redirect:v1')
             history.replaceState(null, '', redirect)
           }

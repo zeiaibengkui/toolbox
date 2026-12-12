@@ -5,11 +5,9 @@ import './styles/bootstrap-custom.scss'
 import 'bootstrap-icons/font/bootstrap-icons.css'
 import App from './App.tsx'
 
-const routerBasename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
-
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter basename={routerBasename}>
+    <BrowserRouter>
       <App />
     </BrowserRouter>
   </StrictMode>,
