@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="春之泉的在线工具箱是一个简单、安全的中文在线工具箱，提供 Base64、字符编码转换、乱码修复、C/C++ 在线编译、HTML 在线预览和 Bootstrap 5 组件速查等实用功能。"
+    />
+    <meta
+      name="keywords"
+      content="春之泉的在线工具箱,在线工具箱,Base64编码,Base64解码,编码转换,GBK转UTF-8,乱码修复,C++在线编译器,OJ,OI评测,C语言在线编译,HTML在线预览,HTML在线编辑器,Bootstrap5组件速查,CodePen,CodeMirror,WASM,中文工具"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="application-name" content="春之泉的在线工具箱" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="theme-color"
+      content="#f8f9fa"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#212529"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="春之泉的在线工具箱 - 免费在线实用工具"
+    />
+    <meta
+      property="og:description"
+      content="简单、安全的中文在线工具箱，提供 Base64、字符编码转换、乱码修复、C/C++ 在线编译、HTML 在线预览和 Bootstrap 5 组件速查功能。"
+    />
+    <meta property="og:site_name" content="春之泉的在线工具箱" />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="春之泉的在线工具箱 - 免费在线实用工具"
+    />
+    <meta
+      name="twitter:description"
+      content="简单、安全的中文在线工具箱，提供 Base64、字符编码转换、乱码修复、C/C++ 在线编译、HTML 在线预览和 Bootstrap 5 组件速查功能。"
+    />
+    <title>春之泉的在线工具箱 - 免费在线实用工具</title>
+    <script>
+      ;(() => {
+        try {
+          const stored = localStorage.getItem('springs-toolbox:theme:v1')
+          const prefersDark = window.matchMedia(
+            '(prefers-color-scheme: dark)',
+          ).matches
+          const theme =
+            stored === 'dark' || (stored !== 'light' && prefersDark)
+              ? 'dark'
+              : 'light'
+          document.documentElement.setAttribute('data-bs-theme', theme)
+        } catch {
+          document.documentElement.setAttribute('data-bs-theme', 'light')
+        }
+      })()
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "春之泉的在线工具箱",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "inLanguage": "zh-CN",
+        "description": "提供 Base64、字符编码转换、乱码修复、C/C++ 在线编译、HTML 在线预览和 Bootstrap 5 组件速查等功能的中文在线工具箱。",
+        "isAccessibleForFree": true
+      }
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <h1>春之泉的在线工具箱</h1>
+      <p>
+        中文在线工具箱，提供 Base64、字符编码转换、乱码修复、C/C++ 在线编译、HTML 在线预览和 Bootstrap 5 组件速查功能。
+      </p>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

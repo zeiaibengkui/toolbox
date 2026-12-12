@@ -1,0 +1,1203 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base target="_self" />
+    <title>Bootstrap 5 Showcase — jsDelivr</title>
+
+    <!-- Bootstrap 5 CSS (jsDelivr) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+
+    <!-- Bootstrap Icons (jsDelivr) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        scroll-padding-top: 5rem;
+      }
+      body {
+        scroll-behavior: smooth;
+      }
+      .section {
+        padding: 3rem 0;
+        border-bottom: 1px solid var(--bs-border-color);
+      }
+      .section:last-child {
+        border-bottom: 0;
+      }
+      .demo-box {
+        border: 1px dashed var(--bs-border-color);
+        border-radius: 0.5rem;
+        padding: 1rem;
+        background: var(--bs-tertiary-bg);
+      }
+      .swatch {
+        height: 56px;
+        border-radius: 0.5rem;
+      }
+      .sidebar-nav {
+        position: sticky;
+        top: 5rem;
+        max-height: calc(100vh - 6rem);
+        overflow-y: auto;
+      }
+      @media (max-width: 991.98px) {
+        .sidebar-nav {
+          position: static;
+          max-height: none;
+        }
+      }
+    </style>
+  </head>
+  <body
+    data-bs-spy="scroll"
+    data-bs-target="#sideNav"
+    data-bs-root-margin="0px 0px -70% "
+    tabindex="0"
+  >
+    <!-- ================= NAVBAR ================= -->
+    <nav
+      class="navbar navbar-expand-lg bg-body-tertiary border-bottom sticky-top"
+    >
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#colors">
+          <i class="bi bi-bootstrap-fill text-primary"></i> Bootstrap Showcase
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+          aria-controls="mainNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link active" href="#buttons">Buttons</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#cards">Cards</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#alerts"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                More
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="#alerts"
+                    ><i class="bi bi-exclamation-triangle me-2"></i>Alerts</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="#forms"
+                    ><i class="bi bi-input-cursor-text me-2"></i>Forms</a
+                  >
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a class="dropdown-item" href="#tables"
+                    ><i class="bi bi-table me-2"></i>Tables</a
+                  >
+                </li>
+              </ul>
+            </li>
+          </ul>
+          <form class="d-flex me-2" role="search" onsubmit="return false;">
+            <input
+              class="form-control me-2"
+              type="search"
+              placeholder="Search"
+              aria-label="Search"
+            />
+            <button class="btn btn-outline-primary" type="submit">Go</button>
+          </form>
+          <button
+            class="btn btn-primary"
+            data-bs-toggle="modal"
+            data-bs-target="#demoModal"
+          >
+            <i class="bi bi-box-arrow-in-right me-1"></i> Modal
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container py-4">
+      <div class="row g-4">
+        <!-- ================= SIDEBAR ================= -->
+        <div class="col-lg-3">
+          <nav id="sideNav" class="sidebar-nav nav flex-column nav-pills gap-1">
+            <a class="nav-link" href="#colors">Colors</a>
+            <a class="nav-link" href="#typography">Typography</a>
+            <a class="nav-link" href="#buttons">Buttons</a>
+            <a class="nav-link" href="#badges">Badges &amp; Alerts</a>
+            <a class="nav-link" href="#cards">Cards</a>
+            <a class="nav-link" href="#forms">Forms</a>
+            <a class="nav-link" href="#tables">Tables</a>
+            <a class="nav-link" href="#progress">Progress &amp; Spinners</a>
+            <a class="nav-link" href="#accordion">Accordion &amp; Tabs</a>
+            <a class="nav-link" href="#overlays">Tooltips &amp; Popovers</a>
+            <a class="nav-link" href="#listgroup"
+              >List Group &amp; Pagination</a
+            >
+          </nav>
+        </div>
+
+        <!-- ================= MAIN CONTENT ================= -->
+        <main class="col-lg-9">
+          <!-- HERO -->
+          <div
+            class="p-4 p-md-5 mb-4 rounded-3 bg-primary-subtle border border-primary-subtle"
+          >
+            <h1 class="display-6 fw-bold">Bootstrap 5 Component Gallery</h1>
+            <p class="lead mb-3">
+              All assets loaded from <code>cdn.jsdelivr.net</code> — no build
+              step required.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="#buttons" class="btn btn-primary btn-lg">Get started</a>
+              <a
+                href="https://getbootstrap.com/docs/5.3/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline-secondary btn-lg"
+              >
+                Docs <i class="bi bi-box-arrow-up-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- ============ COLORS ============ -->
+          <section id="colors" class="section">
+            <h2 class="h3 mb-3">Colors</h2>
+            <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 g-3">
+              <div class="col">
+                <div class="swatch bg-primary"></div>
+                <small class="text-body-secondary">primary</small>
+              </div>
+              <div class="col">
+                <div class="swatch bg-secondary"></div>
+                <small class="text-body-secondary">secondary</small>
+              </div>
+              <div class="col">
+                <div class="swatch bg-success"></div>
+                <small class="text-body-secondary">success</small>
+              </div>
+              <div class="col">
+                <div class="swatch bg-danger"></div>
+                <small class="text-body-secondary">danger</small>
+              </div>
+              <div class="col">
+                <div class="swatch bg-warning"></div>
+                <small class="text-body-secondary">warning</small>
+              </div>
+              <div class="col">
+                <div class="swatch bg-info"></div>
+                <small class="text-body-secondary">info</small>
+              </div>
+              <div class="col">
+                <div class="swatch bg-light border"></div>
+                <small class="text-body-secondary">light</small>
+              </div>
+              <div class="col">
+                <div class="swatch bg-dark"></div>
+                <small class="text-body-secondary">dark</small>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ TYPOGRAPHY ============ -->
+          <section id="typography" class="section">
+            <h2 class="h3 mb-3">Typography</h2>
+            <h1>h1. Bootstrap heading</h1>
+            <h2>h2. Bootstrap heading</h2>
+            <h3>h3. Bootstrap heading</h3>
+            <h4>h4. Bootstrap heading</h4>
+            <p class="lead">
+              This is a lead paragraph. It stands out from regular paragraphs.
+            </p>
+            <p>
+              Regular paragraph text with <strong>bold</strong>,
+              <em>italic</em>, <mark>highlighted</mark>,
+              <code>inline code</code>,
+              <small class="text-body-secondary">small text</small>, and
+              <a href="#typography">a link</a>.
+            </p>
+            <p class="text-body-secondary">
+              Muted / secondary text for less important information.
+            </p>
+            <blockquote
+              class="blockquote border-start border-4 border-primary ps-3"
+            >
+              <p class="mb-1">
+                A well-known quote, contained in a blockquote element.
+              </p>
+              <footer class="blockquote-footer">
+                Someone famous in <cite title="Source Title">Source Title</cite>
+              </footer>
+            </blockquote>
+          </section>
+
+          <!-- ============ BUTTONS ============ -->
+          <section id="buttons" class="section">
+            <h2 class="h3 mb-3">Buttons</h2>
+
+            <div class="demo-box mb-3">
+              <div class="d-flex flex-wrap gap-2 mb-2">
+                <button class="btn btn-primary">Primary</button>
+                <button class="btn btn-secondary">Secondary</button>
+                <button class="btn btn-success">Success</button>
+                <button class="btn btn-danger">Danger</button>
+                <button class="btn btn-warning">Warning</button>
+                <button class="btn btn-info">Info</button>
+                <button class="btn btn-light border">Light</button>
+                <button class="btn btn-dark">Dark</button>
+                <button class="btn btn-link">Link</button>
+              </div>
+              <div class="d-flex flex-wrap gap-2 mb-2">
+                <button class="btn btn-outline-primary">Primary</button>
+                <button class="btn btn-outline-secondary">Secondary</button>
+                <button class="btn btn-outline-success">Success</button>
+                <button class="btn btn-outline-danger">Danger</button>
+                <button class="btn btn-outline-warning">Warning</button>
+                <button class="btn btn-outline-info">Info</button>
+                <button class="btn btn-outline-dark">Dark</button>
+              </div>
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <button class="btn btn-primary btn-lg">Large</button>
+                <button class="btn btn-primary">Default</button>
+                <button class="btn btn-primary btn-sm">Small</button>
+                <button class="btn btn-primary" disabled>Disabled</button>
+                <button class="btn btn-primary">
+                  <i class="bi bi-heart-fill me-1"></i> With icon
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="btn-group mb-3"
+              role="group"
+              aria-label="Basic button group"
+            >
+              <button type="button" class="btn btn-outline-primary">
+                Left
+              </button>
+              <button type="button" class="btn btn-outline-primary">
+                Middle
+              </button>
+              <button type="button" class="btn btn-outline-primary">
+                Right
+              </button>
+            </div>
+
+            <div>
+              <button class="btn btn-success" type="button" disabled>
+                <span
+                  class="spinner-border spinner-border-sm me-1"
+                  aria-hidden="true"
+                ></span>
+                Loading…
+              </button>
+            </div>
+          </section>
+
+          <!-- ============ BADGES & ALERTS ============ -->
+          <section id="badges" class="section">
+            <h2 class="h3 mb-3">Badges &amp; Alerts</h2>
+
+            <h3 class="h6 text-uppercase text-body-secondary">Badges</h3>
+            <div class="mb-3 d-flex flex-wrap gap-2 align-items-center">
+              <span class="badge text-bg-primary">Primary</span>
+              <span class="badge text-bg-secondary">Secondary</span>
+              <span class="badge text-bg-success">Success</span>
+              <span class="badge text-bg-danger">Danger</span>
+              <span class="badge text-bg-warning">Warning</span>
+              <span class="badge text-bg-info">Info</span>
+              <span class="badge text-bg-dark">Dark</span>
+              <span class="badge rounded-pill text-bg-primary">Pill</span>
+              <button type="button" class="btn btn-primary">
+                Notifications <span class="badge text-bg-light ms-1">4</span>
+              </button>
+            </div>
+
+            <h3 class="h6 text-uppercase text-body-secondary">Alerts</h3>
+            <div class="alert alert-primary" role="alert">
+              A simple primary alert — check it out!
+            </div>
+            <div
+              class="alert alert-success d-flex align-items-center"
+              role="alert"
+            >
+              <i class="bi bi-check-circle-fill me-2"></i>
+              <div>A success alert with an icon.</div>
+            </div>
+            <div
+              class="alert alert-warning alert-dismissible fade show"
+              role="alert"
+            >
+              <strong>Heads up!</strong> This alert can be dismissed.
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Close"
+              ></button>
+            </div>
+            <div
+              class="alert alert-danger alert-dismissible fade show"
+              role="alert"
+            >
+              <i class="bi bi-exclamation-triangle-fill me-2"></i>
+              <strong>Error:</strong> Something went wrong.
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Close"
+              ></button>
+            </div>
+          </section>
+
+          <!-- ============ CARDS ============ -->
+          <section id="cards" class="section">
+            <h2 class="h3 mb-3">Cards</h2>
+            <div class="row g-3">
+              <div class="col-md-4">
+                <div class="card h-100">
+                  <div class="card-body">
+                    <h5 class="card-title">Card title</h5>
+                    <h6 class="card-subtitle mb-2 text-body-secondary">
+                      Card subtitle
+                    </h6>
+                    <p class="card-text">
+                      Some quick example text to build on the card title and
+                      make up the bulk of the card's content.
+                    </p>
+                    <a href="#cards" class="card-link">Card link</a>
+                    <a href="#buttons" class="card-link">Another link</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="card h-100">
+                  <div
+                    class="card-header d-flex justify-content-between align-items-center"
+                  >
+                    <span>Featured</span>
+                    <span class="badge text-bg-primary">New</span>
+                  </div>
+                  <div class="card-body">
+                    <h5 class="card-title">
+                      <i class="bi bi-stars text-warning me-1"></i>Card with
+                      header
+                    </h5>
+                    <p class="card-text">
+                      With supporting text below as a natural lead-in to
+                      additional content.
+                    </p>
+                    <a href="#buttons" class="btn btn-primary">Go somewhere</a>
+                  </div>
+                  <div class="card-footer text-body-secondary">2 days ago</div>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="card h-100">
+                  <div class="ratio ratio-16x9">
+                    <img
+                      src="https://picsum.photos/seed/bootstrap/600/340"
+                      class="object-fit-cover"
+                      alt="Card image"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="card-body">
+                    <h5 class="card-title">Image card</h5>
+                    <p class="card-text">
+                      This card has an image cap and uses a ratio helper.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ FORMS ============ -->
+          <section id="forms" class="section">
+            <h2 class="h3 mb-3">Forms</h2>
+            <form class="row g-3" onsubmit="return false;">
+              <div class="col-md-6">
+                <label for="inputEmail" class="form-label">Email address</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="inputEmail"
+                  placeholder="name@example.com"
+                />
+                <div class="form-text">
+                  We'll never share your email with anyone else.
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="inputPassword" class="form-label">Password</label>
+                <input
+                  type="password"
+                  class="form-control"
+                  id="inputPassword"
+                  placeholder="••••••••"
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="inputSelect" class="form-label">Select</label>
+                <select class="form-select" id="inputSelect">
+                  <option selected>Choose an option…</option>
+                  <option value="1">One</option>
+                  <option value="2">Two</option>
+                  <option value="3">Three</option>
+                </select>
+              </div>
+
+              <div class="col-md-6">
+                <label for="inputFile" class="form-label">File input</label>
+                <input class="form-control" type="file" id="inputFile" />
+              </div>
+
+              <div class="col-12">
+                <label for="inputTextarea" class="form-label">Message</label>
+                <textarea
+                  class="form-control"
+                  id="inputTextarea"
+                  rows="3"
+                  placeholder="Type here…"
+                ></textarea>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Input group</label>
+                <div class="input-group">
+                  <span class="input-group-text">@</span>
+                  <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Username"
+                  />
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Floating label</label>
+                <div class="form-floating">
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="floatInput"
+                    placeholder="Floating label"
+                  />
+                  <label for="floatInput">Floating label</label>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label d-block">Validation states</label>
+                <input
+                  class="form-control is-valid mb-2"
+                  type="text"
+                  value="Looks good!"
+                  aria-label="valid input"
+                />
+                <input
+                  class="form-control is-invalid"
+                  type="text"
+                  value="Oops, error!"
+                  aria-label="invalid input"
+                />
+                <div class="invalid-feedback">
+                  Please provide a valid value.
+                </div>
+              </div>
+
+              <div class="col-12">
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="check1"
+                    checked
+                  />
+                  <label class="form-check-label" for="check1"
+                    >Check me out</label
+                  >
+                </div>
+                <div class="form-check form-switch">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    role="switch"
+                    id="switch1"
+                    checked
+                  />
+                  <label class="form-check-label" for="switch1"
+                    >Toggle switch</label
+                  >
+                </div>
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="radio"
+                    name="radioGroup"
+                    id="radio1"
+                    checked
+                  />
+                  <label class="form-check-label" for="radio1"
+                    >Radio option 1</label
+                  >
+                </div>
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="radio"
+                    name="radioGroup"
+                    id="radio2"
+                  />
+                  <label class="form-check-label" for="radio2"
+                    >Radio option 2</label
+                  >
+                </div>
+              </div>
+
+              <div class="col-12">
+                <label for="rangeInput" class="form-label">Range</label>
+                <input type="range" class="form-range" id="rangeInput" />
+              </div>
+
+              <div class="col-12 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Submit</button>
+                <button type="reset" class="btn btn-outline-secondary">
+                  Reset
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- ============ TABLES ============ -->
+          <section id="tables" class="section">
+            <h2 class="h3 mb-3">Tables</h2>
+            <div class="table-responsive">
+              <table class="table table-striped table-hover align-middle">
+                <thead class="table-dark">
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Progress</th>
+                    <th scope="col" class="text-end">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">1</th>
+                    <td>Mark Otto</td>
+                    <td><span class="badge text-bg-success">Active</span></td>
+                    <td>
+                      <div class="progress" style="height: 6px">
+                        <div class="progress-bar" style="width: 80%"></div>
+                      </div>
+                    </td>
+                    <td class="text-end">
+                      <button class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-pencil"></i>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2</th>
+                    <td>Jacob Thornton</td>
+                    <td><span class="badge text-bg-warning">Pending</span></td>
+                    <td>
+                      <div class="progress" style="height: 6px">
+                        <div
+                          class="progress-bar bg-warning"
+                          style="width: 45%"
+                        ></div>
+                      </div>
+                    </td>
+                    <td class="text-end">
+                      <button class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-pencil"></i>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">3</th>
+                    <td>Sherlock Holmes</td>
+                    <td><span class="badge text-bg-danger">Inactive</span></td>
+                    <td>
+                      <div class="progress" style="height: 6px">
+                        <div
+                          class="progress-bar bg-danger"
+                          style="width: 15%"
+                        ></div>
+                      </div>
+                    </td>
+                    <td class="text-end">
+                      <button class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-pencil"></i>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ============ PROGRESS & SPINNERS ============ -->
+          <section id="progress" class="section">
+            <h2 class="h3 mb-3">Progress &amp; Spinners</h2>
+
+            <div class="mb-2">
+              <div
+                class="progress mb-2"
+                role="progressbar"
+                aria-label="Basic example"
+                aria-valuenow="25"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
+                <div class="progress-bar" style="width: 25%">25%</div>
+              </div>
+              <div
+                class="progress mb-2"
+                role="progressbar"
+                aria-label="Success example"
+                aria-valuenow="50"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
+                <div class="progress-bar bg-success" style="width: 50%">
+                  50%
+                </div>
+              </div>
+              <div
+                class="progress mb-2"
+                role="progressbar"
+                aria-label="Warning example"
+                aria-valuenow="75"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
+                <div
+                  class="progress-bar bg-warning text-dark"
+                  style="width: 75%"
+                >
+                  75%
+                </div>
+              </div>
+              <div
+                class="progress mb-3"
+                role="progressbar"
+                aria-label="Striped example"
+                aria-valuenow="60"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
+                <div
+                  class="progress-bar progress-bar-striped progress-bar-animated bg-info"
+                  style="width: 60%"
+                >
+                  60%
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-3 align-items-center">
+              <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading…</span>
+              </div>
+              <div class="spinner-border text-success" role="status">
+                <span class="visually-hidden">Loading…</span>
+              </div>
+              <div class="spinner-grow text-danger" role="status">
+                <span class="visually-hidden">Loading…</span>
+              </div>
+              <div
+                class="spinner-grow spinner-grow-sm text-warning"
+                role="status"
+              >
+                <span class="visually-hidden">Loading…</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ ACCORDION & TABS ============ -->
+          <section id="accordion" class="section">
+            <h2 class="h3 mb-3">Accordion &amp; Tabs</h2>
+
+            <div class="row g-4">
+              <div class="col-md-6">
+                <div class="accordion" id="demoAccordion">
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button
+                        class="accordion-button"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#acc1"
+                        aria-expanded="true"
+                        aria-controls="acc1"
+                      >
+                        Accordion Item #1
+                      </button>
+                    </h2>
+                    <div
+                      id="acc1"
+                      class="accordion-collapse collapse show"
+                      data-bs-parent="#demoAccordion"
+                    >
+                      <div class="accordion-body">
+                        This is the first item's accordion body. It is shown by
+                        default.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button
+                        class="accordion-button collapsed"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#acc2"
+                        aria-expanded="false"
+                        aria-controls="acc2"
+                      >
+                        Accordion Item #2
+                      </button>
+                    </h2>
+                    <div
+                      id="acc2"
+                      class="accordion-collapse collapse"
+                      data-bs-parent="#demoAccordion"
+                    >
+                      <div class="accordion-body">
+                        This is the second item's accordion body.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button
+                        class="accordion-button collapsed"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#acc3"
+                        aria-expanded="false"
+                        aria-controls="acc3"
+                      >
+                        Accordion Item #3
+                      </button>
+                    </h2>
+                    <div
+                      id="acc3"
+                      class="accordion-collapse collapse"
+                      data-bs-parent="#demoAccordion"
+                    >
+                      <div class="accordion-body">
+                        This is the third item's accordion body.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <ul class="nav nav-tabs" id="demoTab" role="tablist">
+                  <li class="nav-item" role="presentation">
+                    <button
+                      class="nav-link active"
+                      id="home-tab"
+                      data-bs-toggle="tab"
+                      data-bs-target="#home-pane"
+                      type="button"
+                      role="tab"
+                      aria-controls="home-pane"
+                      aria-selected="true"
+                    >
+                      Home
+                    </button>
+                  </li>
+                  <li class="nav-item" role="presentation">
+                    <button
+                      class="nav-link"
+                      id="profile-tab"
+                      data-bs-toggle="tab"
+                      data-bs-target="#profile-pane"
+                      type="button"
+                      role="tab"
+                      aria-controls="profile-pane"
+                      aria-selected="false"
+                    >
+                      Profile
+                    </button>
+                  </li>
+                  <li class="nav-item" role="presentation">
+                    <button
+                      class="nav-link"
+                      id="contact-tab"
+                      data-bs-toggle="tab"
+                      data-bs-target="#contact-pane"
+                      type="button"
+                      role="tab"
+                      aria-controls="contact-pane"
+                      aria-selected="false"
+                    >
+                      Contact
+                    </button>
+                  </li>
+                </ul>
+                <div
+                  class="tab-content border border-top-0 rounded-bottom p-3"
+                  id="demoTabContent"
+                >
+                  <div
+                    class="tab-pane fade show active"
+                    id="home-pane"
+                    role="tabpanel"
+                    aria-labelledby="home-tab"
+                    tabindex="0"
+                  >
+                    Home tab content.
+                  </div>
+                  <div
+                    class="tab-pane fade"
+                    id="profile-pane"
+                    role="tabpanel"
+                    aria-labelledby="profile-tab"
+                    tabindex="0"
+                  >
+                    Profile tab content.
+                  </div>
+                  <div
+                    class="tab-pane fade"
+                    id="contact-pane"
+                    role="tabpanel"
+                    aria-labelledby="contact-tab"
+                    tabindex="0"
+                  >
+                    Contact tab content.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ TOOLTIPS & POPOVERS ============ -->
+          <section id="overlays" class="section">
+            <h2 class="h3 mb-3">Tooltips, Popovers &amp; Toasts</h2>
+
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-toggle="tooltip"
+                data-bs-placement="top"
+                title="Tooltip on top"
+              >
+                Tooltip top
+              </button>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-toggle="tooltip"
+                data-bs-placement="right"
+                title="Tooltip on right"
+              >
+                Tooltip right
+              </button>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-toggle="tooltip"
+                data-bs-placement="bottom"
+                title="Tooltip on bottom"
+              >
+                Tooltip bottom
+              </button>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-toggle="tooltip"
+                data-bs-placement="left"
+                title="Tooltip on left"
+              >
+                Tooltip left
+              </button>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <button
+                type="button"
+                class="btn btn-primary"
+                data-bs-toggle="popover"
+                data-bs-title="Popover title"
+                data-bs-content="And here's some amazing content. It's very engaging. Right?"
+              >
+                Click to toggle popover
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-primary"
+                data-bs-toggle="popover"
+                data-bs-trigger="hover focus"
+                data-bs-title="Hover popover"
+                data-bs-content="This popover appears on hover or focus."
+              >
+                Hover popover
+              </button>
+            </div>
+
+            <button type="button" class="btn btn-success" id="toastBtn">
+              <i class="bi bi-bell me-1"></i> Show toast
+            </button>
+
+            <div class="toast-container position-fixed bottom-0 end-0 p-3">
+              <div
+                id="liveToast"
+                class="toast"
+                role="alert"
+                aria-live="assertive"
+                aria-atomic="true"
+              >
+                <div class="toast-header">
+                  <i class="bi bi-bootstrap-fill text-primary me-2"></i>
+                  <strong class="me-auto">Bootstrap</strong>
+                  <small class="text-body-secondary">just now</small>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="toast"
+                    aria-label="Close"
+                  ></button>
+                </div>
+                <div class="toast-body">
+                  Hello! This is a toast message powered by Bootstrap JS.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ LIST GROUP & PAGINATION ============ -->
+          <section id="listgroup" class="section">
+            <h2 class="h3 mb-3">List Group &amp; Pagination</h2>
+
+            <div class="row g-4">
+              <div class="col-md-6">
+                <ul class="list-group">
+                  <li
+                    class="list-group-item d-flex justify-content-between align-items-center"
+                  >
+                    An active item
+                    <span class="badge text-bg-primary rounded-pill">14</span>
+                  </li>
+                  <li class="list-group-item">A second item</li>
+                  <li class="list-group-item">A third item</li>
+                  <li
+                    class="list-group-item d-flex justify-content-between align-items-center"
+                  >
+                    A fourth item
+                    <span class="badge text-bg-secondary rounded-pill">2</span>
+                  </li>
+                  <li class="list-group-item list-group-item-action">
+                    An action item
+                  </li>
+                </ul>
+              </div>
+
+              <div class="col-md-6">
+                <div class="list-group mb-4">
+                  <a
+                    href="#listgroup"
+                    class="list-group-item list-group-item-action active"
+                    aria-current="true"
+                  >
+                    <div class="d-flex w-100 justify-content-between">
+                      <h5 class="mb-1">List group item heading</h5>
+                      <small>3 days ago</small>
+                    </div>
+                    <p class="mb-1">Some placeholder content in a paragraph.</p>
+                    <small>And some small print.</small>
+                  </a>
+                  <a href="#listgroup" class="list-group-item list-group-item-action">
+                    <div class="d-flex w-100 justify-content-between">
+                      <h5 class="mb-1">A second heading</h5>
+                      <small class="text-body-secondary">5 days ago</small>
+                    </div>
+                    <p class="mb-1">More placeholder content.</p>
+                    <small class="text-body-secondary"
+                      >And some muted small print.</small
+                    >
+                  </a>
+                </div>
+
+                <nav aria-label="Page navigation">
+                  <ul class="pagination justify-content-center mb-0">
+                    <li class="page-item disabled">
+                      <a class="page-link" href="#listgroup" tabindex="-1">Previous</a>
+                    </li>
+                    <li class="page-item active" aria-current="page">
+                      <a class="page-link" href="#listgroup">1</a>
+                    </li>
+                    <li class="page-item">
+                      <a class="page-link" href="#listgroup">2</a>
+                    </li>
+                    <li class="page-item">
+                      <a class="page-link" href="#listgroup">3</a>
+                    </li>
+                    <li class="page-item">
+                      <a class="page-link" href="#listgroup">Next</a>
+                    </li>
+                  </ul>
+                </nav>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-body-tertiary border-top py-4 mt-4">
+      <div
+        class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2"
+      >
+        <span class="text-body-secondary small">
+          Built with Bootstrap 5.3 · Assets served via <code>jsdelivr</code>
+        </span>
+        <div class="d-flex gap-3 fs-5">
+          <a
+            href="https://github.com/twbs/bootstrap"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-body-secondary"
+            aria-label="GitHub"
+            ><i class="bi bi-github"></i
+          ></a>
+          <a
+            href="https://x.com/getbootstrap"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-body-secondary"
+            aria-label="Twitter"
+            ><i class="bi bi-twitter-x"></i
+          ></a>
+          <a
+            href="https://getbootstrap.com/docs/5.3/components/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-body-secondary"
+            aria-label="Docs"
+            ><i class="bi bi-book"></i
+          ></a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ================= MODAL ================= -->
+    <div
+      class="modal fade"
+      id="demoModal"
+      tabindex="-1"
+      aria-labelledby="demoModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5" id="demoModalLabel">Modal title</h1>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p class="mb-0">
+              This is a Bootstrap modal dialog. Press <kbd>Esc</kbd> or click
+              outside to close it.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+            <button type="button" class="btn btn-primary">Save changes</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap 5 JS bundle (jsDelivr) -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+
+    <script>
+      // Keep fragment links inside the srcdoc iframe.
+      document.addEventListener("click", (event) => {
+        const link = event.target.closest('a[href^="#"]');
+        if (!link || link.matches("[data-bs-toggle]")) return;
+
+        const hash = link.getAttribute("href");
+        const target = document.getElementById(hash.slice(1));
+        if (!target) return;
+
+        event.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      // Initialize tooltips
+      document
+        .querySelectorAll('[data-bs-toggle="tooltip"]')
+        .forEach((el) => new bootstrap.Tooltip(el));
+
+      // Initialize popovers
+      document
+        .querySelectorAll('[data-bs-toggle="popover"]')
+        .forEach((el) => new bootstrap.Popover(el));
+
+      // Toast trigger
+      const toastEl = document.getElementById("liveToast");
+      const toast = new bootstrap.Toast(toastEl, { delay: 4000 });
+      document
+        .getElementById("toastBtn")
+        .addEventListener("click", () => toast.show());
+    </script>
+  </body>
+</html>

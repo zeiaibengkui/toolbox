@@ -1,0 +1,57 @@
+@use 'bootstrap/scss/bootstrap' with (
+  $border-radius: 0,
+  $border-radius-sm: 0,
+  $border-radius-lg: 0,
+  $border-radius-xl: 0,
+  $border-radius-xxl: 0,
+  $border-radius-pill: 0,
+  $btn-border-radius: 0,
+  $btn-border-radius-sm: 0,
+  $btn-border-radius-lg: 0,
+  $input-border-radius: 0,
+  $input-border-radius-sm: 0,
+  $input-border-radius-lg: 0,
+  $nav-pills-border-radius: 0,
+  $card-border-radius: 0,
+  $accordion-border-radius: 0,
+  $tooltip-border-radius: 0,
+  $popover-border-radius: 0,
+  $modal-content-border-radius: 0
+);
+
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+
+.card,
+.card-header,
+.card-footer,
+.bg-body-tertiary {
+  background: transparent !important;
+}
+
+.card {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.card-header,
+.card-footer {
+  border: 0 !important;
+}
+
+.shadow,
+.shadow-sm,
+.shadow-lg {
+  box-shadow: none !important;
+}
+
+.border,
+.border-top,
+.border-end,
+.border-bottom,
+.border-start {
+  border: 0 !important;
+}
